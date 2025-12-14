@@ -1,0 +1,57 @@
+{% extends 'users/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="expense-add-container container mt-4">
+    <h2 class="expense-add-title mb-4">➕ Thêm khoản chi tiêu</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="expense-add-form">
+        {% csrf_token %}
+
+        <div class="expense-add-field expense-add-field--amount mb-3">
+            <label for="{{ form.amount.id_for_label }}" class="expense-add-label form-label">Số tiền : </label>
+            {{ form.amount }}
+            {% if form.amount.errors %}
+                <div class="expense-add-error text-danger">{{ form.amount.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="expense-add-field expense-add-field--category mb-3">
+            <label for="{{ form.category.id_for_label }}" class="expense-add-label form-label">Thể loại :</label>
+            {{ form.category }}
+        </div>
+
+        <div class="expense-add-field expense-add-field--description mb-3">
+            <label for="{{ form.description.id_for_label }}" class="expense-add-label form-label">Nội dung :</label>
+            {{ form.description }}
+        </div>
+
+        <div class="expense-add-field expense-add-field--sender mb-3">
+            <label for="{{ form.sender.id_for_label }}" class="expense-add-label form-label">Người gửi :</label>
+            {{ form.sender }}
+        </div>
+
+        <div class="expense-add-field expense-add-field--receiver mb-3">
+            <label for="{{ form.receiver.id_for_label }}" class="expense-add-label form-label">Người nhận :</label>
+            {{ form.receiver }}
+        </div>
+
+        <div class="expense-add-field expense-add-field--created-at mb-3">
+            <label for="{{ form.created_at.id_for_label }}" class="expense-add-label form-label">Ngày tạo :</label>
+            {{ form.created_at }}
+        </div>
+
+        <div class="expense-add-field expense-add-field--bill-image mb-3">
+            <label for="{{ form.bill_image.id_for_label }}" class="expense-add-label form-label">Ảnh bill :</label>
+            {{ form.bill_image }}
+        </div>
+
+        <button type="submit" class="expense-add-submit btn btn-primary">💾 Lưu</button>
+        <a href="{% url 'expense_list' %}" class="expense-add-cancel btn btn-secondary">Hủy</a>
+    </form>
+</div>
+{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'expenses/form_add_expense.css' %}">
+{% endblock %}

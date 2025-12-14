@@ -1,0 +1,300 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Dashboard - Quản lý chi tiêu{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'expenses/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-4">
+            <h2 class="fw-bold text-dark mb-0">📊 Dashboard</h2>
+            <p class="text-muted small mb-0">Tổng quan tình hình tài chính của bạn</p>
+        </div>
+        <div class="col-md-8">
+            <div class="filter-bar d-flex flex-wrap align-items-center justify-content-md-end gap-2">
+                <span class="text-muted me-2 d-none d-lg-block">Thời gian:</span>
+                
+                <select id="filterYear" class="form-select w-auto border-light bg-light">
+                    {% for y in years %}
+                        <option value="{{ y }}" {% if y == year %}selected{% endif %}>Năm {{ y }}</option>
+                    {% endfor %}
+                </select>
+                
+                <select id="filterMonth" class="form-select w-auto border-light bg-light">
+                    {% for m in months %}
+                        <option value="{{ m }}" {% if m == month %}selected{% endif %}>Tháng {{ m }}</option>
+                    {% endfor %}
+                </select>
+
+                <div class="vr mx-2 d-none d-md-block"></div>
+
+                <a href="{% url 'view_report' %}?year={{ year }}&month={{ month }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                    📄 Báo cáo
+                </a>
+                <a href="{% url 'expense_list' %}" class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm">
+                    💰 DS Chi tiêu
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card bg-gradient-purple">
+                <div class="card-body">
+                    <h6>Tổng chi tiêu năm</h6>
+                    <h3>{{ total_year|floatformat:0|intcomma }} <small class="fs-6">đ</small></h3>
+                    <div class="mt-2 text-white-50 small">
+                        <i class="fas fa-calendar-check me-1"></i> Tích lũy cả năm
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card bg-gradient-pink">
+                <div class="card-body">
+                    <h6>Tổng chi tiêu tháng</h6>
+                    <h3>{{ total_month|floatformat:0|intcomma }} <small class="fs-6">đ</small></h3>
+                    <div class="mt-2 text-white-50 small">
+                        <i class="fas fa-calendar-day me-1"></i> Tháng {{ month }}/{{ year }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card bg-gradient-green">
+                <div class="card-body">
+                    <h6>Đã chi hôm nay</h6>
+                    <h3>{{ total_day|floatformat:0|intcomma }} <small class="fs-6">đ</small></h3>
+                    <div class="mt-2 text-white-50 small">
+                        <i class="fas fa-clock me-1"></i> Cập nhật mới nhất
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card stat-card bg-gradient-orange">
+                <div class="card-body">
+                    <h6>Số khoản chi (Tháng)</h6>
+                    <h3>{{ count_items_month }} <small class="fs-6">lần</small></h3>
+                    <div class="mt-2 text-white-50 small">
+                        <i class="fas fa-receipt me-1"></i> Giao dịch
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="card content-box">
+                        <div class="card-header content-header">
+                            <h5 class="content-title">📈 Xu hướng chi tiêu theo tháng</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="monthlyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card content-box">
+                        <div class="card-header content-header">
+                            <h5 class="content-title">📊 Chi tiết chi tiêu trong ngày</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="dailyChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card content-box h-100">
+                <div class="card-header content-header bg-white">
+                    <h5 class="content-title">⚖️ So sánh & Phân tích</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-comparison mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted">Tháng trước</td>
+                                    <td class="text-end fw-bold">{{ total_prev_month|floatformat:0|intcomma }} đ</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted">Chênh lệch</td>
+                                    <td class="text-end">
+                                        <span class="badge-diff {% if diff_abs >= 0 %}positive{% else %}negative{% endif %}">
+                                            {% if diff_abs >= 0 %}+{% endif %}{{ diff_abs|floatformat:0|intcomma }} đ
+                                        </span>
+                                        {% if diff_percent is not None %}
+                                            <div class="small mt-1 {% if diff_abs >= 0 %}text-success{% else %}text-danger{% endif %}">
+                                                ({{ diff_percent|floatformat:1 }}%)
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% if baseline_index %}
+                                <tr>
+                                    <td class="text-muted">So với T{{ baseline_label }}</td>
+                                    <td class="text-end fw-bold">{{ baseline_index|floatformat:0 }}%</td>
+                                </tr>
+                                {% endif %}
+                                
+                                <tr><td colspan="2" class="bg-light py-1"></td></tr>
+
+                                {% if lowest_month %}
+                                <tr>
+                                    <td class="text-muted"><small>Thấp nhất năm</small><br><span class="fw-bold text-dark">{{ lowest_month.label }}</span></td>
+                                    <td class="text-end fw-bold text-success">{{ lowest_month.total|floatformat:0|intcomma }} đ</td>
+                                </tr>
+                                {% endif %}
+                                {% if highest_month %}
+                                <tr>
+                                    <td class="text-muted"><small>Cao nhất năm</small><br><span class="fw-bold text-dark">{{ highest_month.label }}</span></td>
+                                    <td class="text-end fw-bold text-danger">{{ highest_month.total|floatformat:0|intcomma }} đ</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 bg-light m-3 rounded-3 text-center">
+                        <small class="text-muted fst-italic">"Quản lý tài chính tốt là chìa khóa của sự tự do."</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // ... (Giữ nguyên phần script Javascript của lần trước) ...
+    // Xử lý bộ lọc
+    const filterYear = document.getElementById('filterYear');
+    const filterMonth = document.getElementById('filterMonth');
+    
+    function reloadDashboard() {
+        window.location.href = `?year=${filterYear.value}&month=${filterMonth.value}`;
+    }
+    
+    filterYear.addEventListener('change', reloadDashboard);
+    filterMonth.addEventListener('change', reloadDashboard);
+
+    Chart.defaults.font.family = "'Segoe UI', 'Helvetica Neue', 'Arial', sans-serif";
+    Chart.defaults.color = '#6c757d';
+
+    function createGradient(ctx, colorStart, colorEnd) {
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, colorStart);
+        gradient.addColorStop(1, colorEnd);
+        return gradient;
+    }
+
+    // Chart 1: Tháng
+    const ctxMonth = document.getElementById('monthlyChart').getContext('2d');
+    const gradientMonth = createGradient(ctxMonth, 'rgba(102, 126, 234, 0.5)', 'rgba(102, 126, 234, 0.05)');
+    
+    new Chart(ctxMonth, {
+        type: 'line',
+        data: {
+            labels: {{ monthly_labels|safe }},
+            datasets: [{
+                label: 'Chi tiêu (VNĐ)',
+                data: {{ monthly_amounts|safe }},
+                borderColor: '#667eea',
+                backgroundColor: gradientMonth,
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#fff',
+                pointBorderColor: '#667eea',
+                pointBorderWidth: 2,
+                pointRadius: 4,
+                pointHoverRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    titleColor: '#333',
+                    bodyColor: '#333',
+                    borderColor: '#e9ecef',
+                    borderWidth: 1,
+                    padding: 10,
+                    callbacks: {
+                        label: function(context) { return ' ' + context.formattedValue + ' đ'; }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { borderDash: [2, 4], color: '#f0f0f0' },
+                    ticks: { callback: function(value) { return value.toLocaleString() + ' đ'; } }
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Chart 2: Ngày
+    const ctxDay = document.getElementById('dailyChart').getContext('2d');
+    const gradientDay = createGradient(ctxDay, 'rgba(255, 107, 107, 0.8)', 'rgba(255, 107, 107, 0.2)');
+
+    new Chart(ctxDay, {
+        type: 'bar',
+        data: {
+            labels: {{ daily_labels|safe }},
+            datasets: [{
+                label: 'Chi tiêu',
+                data: {{ daily_amounts|safe }},
+                backgroundColor: gradientDay,
+                borderRadius: 4,
+                hoverBackgroundColor: '#ff4757',
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return 'Ngày ' + context.label + ': ' + context.formattedValue + ' đ';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { borderDash: [2, 4], color: '#f0f0f0' }
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+</script>
+{% endblock %}

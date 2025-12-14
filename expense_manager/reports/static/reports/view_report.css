@@ -1,0 +1,226 @@
+/* --- 1. Cấu hình chung & Reset --- */
+:root {
+    --bg-body: #f8f9fa;        /* Nền trang xám rất nhạt */
+    --bg-card: #ffffff;        /* Nền trắng cho các khối */
+    --text-primary: #1f2937;   /* Chữ đen xám (dễ đọc hơn đen tuyền) */
+    --text-secondary: #6b7280; /* Chữ xám cho phụ đề */
+    --border-color: #e5e7eb;   /* Viền xám nhạt */
+    --accent-color: #374151;   /* Màu nhấn (Xám đậm) */
+    --hover-bg: #f3f4f6;       /* Màu nền khi di chuột */
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- 2. Container chính --- */
+.expense-report-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* --- 3. Header & Tiêu đề --- */
+.expense-report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.expense-report-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.025em;
+}
+
+.report-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* --- 4. Nút bấm (Tối giản hóa) --- */
+/* Thay vì dùng màu xanh/đỏ rực rỡ, ta dùng style trắng đen tinh tế */
+.action-buttons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.btn-export {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-export:hover {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+/* --- 5. Bảng dữ liệu (Table) --- */
+.expense-report-table-wrapper {
+    background: var(--bg-card);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Bo góc cho table */
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.expense-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.expense-report-table th {
+    background-color: #f9fafb; /* Header bảng màu xám rất nhạt */
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.expense-report-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.expense-report-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.expense-report-table tbody tr:hover {
+    background-color: #fafafa;
+}
+
+/* Style cho các cột cụ thể */
+.col-stt {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.col-desc {
+    font-weight: 500;
+}
+
+.col-amount {
+    text-align: right;
+    font-family: 'Consolas', 'Monaco', monospace; /* Font số để dễ so sánh */
+    font-weight: 600;
+}
+
+.text-center { text-align: center; }
+.text-end { text-align: right; }
+
+/* Badge danh mục (Chuyển sang màu trung tính) */
+.badge-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: #f3f4f6;
+    color: var(--text-primary);
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid #e5e7eb;
+}
+
+/* Dòng tổng cộng */
+.expense-report-table-total {
+    background-color: #f8fafc !important;
+}
+
+.label-total {
+    text-align: right;
+    font-weight: 700;
+    padding-right: 2rem !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.expense-report-table-total .col-amount {
+    font-size: 1.1rem;
+    color: var(--accent-color);
+}
+
+/* --- 6. Phần Biểu đồ (Charts) --- */
+.chart-section {
+    /* Bootstrap row g-4 đã xử lý layout, class này để chỉnh margin nếu cần */
+}
+
+.chart-card {
+    background: var(--bg-card);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.chart-header {
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.chart-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--accent-color); /* Đường kẻ chỉ mục bên trái */
+}
+
+.chart-container {
+    position: relative;
+    height: 300px; /* Chiều cao cố định cho biểu đồ */
+    width: 100%;
+}
+
+/* --- 7. Responsive Mobile --- */
+@media (max-width: 768px) {
+    .expense-report-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .action-buttons {
+        width: 100%;
+    }
+    
+    .btn-export {
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .expense-report-table-wrapper {
+        overflow-x: auto; /* Cuộn ngang nếu bảng quá rộng */
+    }
+}

@@ -1,0 +1,272 @@
+/* ================= VARIABLES ================= */
+:root {
+    --primary: #06b6d4;
+    --primary-dark: #0891b2;
+    --primary-light: #ecfeff;
+    --text-main: #0f172a;
+    --text-gray: #64748b;
+    --bg-body: #f8fafc;
+    --bg-surface: #ffffff;
+    --border-color: #e2e8f0;
+}
+
+/* ================= LAYOUT & CARD ================= */
+body {
+    background-color: var(--bg-body);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.expense-detail-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.expense-card {
+    background: var(--bg-surface);
+    width: 100%;
+    max-width: 700px; /* Giới hạn chiều rộng để giống tờ hóa đơn */
+    border-radius: 20px;
+    box-shadow: 0 10px 40px -10px rgba(6, 182, 212, 0.15); /* Bóng Aqua */
+    border: 1px solid rgba(6, 182, 212, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Đường trang trí trên cùng */
+.expense-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+}
+
+/* ================= HEADER ================= */
+.card-header {
+    padding: 2rem 2.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.transaction-id {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    font-family: monospace;
+}
+
+.date-badge {
+    background-color: var(--bg-body);
+    color: var(--text-gray);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ================= HERO SECTION (SỐ TIỀN) ================= */
+.amount-hero {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: linear-gradient(180deg, rgba(6,182,212,0.03) 0%, rgba(255,255,255,0) 100%);
+}
+
+.amount-hero .label {
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: var(--text-gray);
+    margin-bottom: 0.5rem;
+}
+
+.amount-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    font-family: 'Consolas', sans-serif;
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.amount-value .currency {
+    font-size: 1.5rem;
+    vertical-align: super;
+    opacity: 0.7;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background-color: var(--primary-light);
+    color: var(--primary-dark);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* ================= INFO GRID ================= */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Chia 2 cột */
+    gap: 1.5rem;
+    padding: 0 2.5rem 2rem;
+}
+
+.info-item label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+}
+
+.info-content {
+    font-size: 1rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* Nội dung (Description) chiếm full bề ngang */
+.info-item.full-width {
+    grid-column: 1 / -1;
+}
+
+.description-box {
+    background-color: var(--bg-body);
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+    line-height: 1.6;
+}
+
+/* ================= GALLERY ================= */
+.bill-gallery-section {
+    padding: 0 2.5rem 2rem;
+}
+
+.gallery-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 80px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* ================= ACTIONS ================= */
+.card-actions {
+    padding: 1.5rem 2.5rem;
+    background-color: #f9fafb;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.5rem;
+    background-color: white;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-back:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* ================= MODAL ================= */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.9); /* Nền tối đậm */
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    animation: zoomIn 0.3s;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-modal:hover {
+    color: var(--primary);
+}
+
+@keyframes zoomIn {
+    from {transform:scale(0.9); opacity:0} 
+    to {transform:scale(1); opacity:1}
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .expense-card { border-radius: 0; height: 100vh; max-width: 100%; border: none; }
+    .info-grid { grid-template-columns: 1fr; }
+    .amount-value { font-size: 2.5rem; }
+}

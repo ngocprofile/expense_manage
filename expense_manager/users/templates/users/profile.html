@@ -1,0 +1,86 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block title %}Hồ sơ cá nhân{% endblock %}
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'users/profile.css' %}">
+{% endblock %}
+{% block content %}
+<div class="profile-container">
+    <h2>Thông tin cá nhân</h2>
+
+    <form method="POST" enctype="multipart/form-data" id="profileForm">
+        {% csrf_token %}
+        <!-- Avatar -->
+        <div class="box-avatar-profile">
+            <label class="label-avatar" for="{{ form.avatar.id_for_label }}">Ảnh đại diện</label>
+            {% if form.avatar.value %}
+                <img src="{{ form.avatar.value.url }}" alt="Avatar" style="border-radius: 50%; width: 120px;">
+            {% endif %}
+            {% if form.avatar.errors %}
+                <div class="text-danger">{{ form.avatar.errors }}</div>
+            {% endif %}
+            {{ form.avatar }}
+        </div>
+        <div class="box-profile-infor-button">
+            <div class="box-profile-infor">
+                <!-- Username -->
+                <label>Tên đăng nhập</label>
+                <input type="text" value="{{ request.user.username }}" disabled>
+
+                <!-- Email -->
+                {{ form.email.label_tag }}
+                {{ form.email }}
+
+                <!-- Full name -->
+                {{ form.full_name.label_tag }}
+                {{ form.full_name }}
+
+                <!-- Phone -->
+                {{ form.phone.label_tag }}
+                {{ form.phone }}
+
+                <!-- Address -->
+                {{ form.address.label_tag }}
+                {{ form.address }}
+
+                <!-- Date of birth -->
+                {{ form.date_of_birth.label_tag }}
+                {{ form.date_of_birth }}
+            </div>
+            <!-- Buttons -->
+            <div class="box-profile-button" style="margin-top: 20px; display: flex; gap: 10px;">
+                <button type="button" id="editBtn">Chỉnh sửa</button>
+                <button type="submit" id="saveBtn" class="d-none">Lưu thay đổi</button>
+            </div>
+        </div>
+        
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("profileForm");
+    const inputs = form.querySelectorAll("input, select, textarea");
+    const editBtn = document.getElementById("editBtn");
+    const saveBtn = document.getElementById("saveBtn");
+
+    // Ban đầu khóa các trường (trừ username & csrf)
+    inputs.forEach(input => {
+        if (input.name !== "csrfmiddlewaretoken" && input.type !== "hidden" && input.type !== "button") {
+            input.setAttribute("disabled", "disabled");
+        }
+    });
+
+    // Khi nhấn nút Chỉnh sửa
+    editBtn.addEventListener("click", function() {
+        inputs.forEach(input => {
+            if (input.name !== "csrfmiddlewaretoken" && input.type !== "hidden") {
+                input.removeAttribute("disabled");
+            }
+        });
+        editBtn.classList.add("d-none");
+        saveBtn.classList.remove("d-none");
+    });
+});
+</script>
+{% endblock %}

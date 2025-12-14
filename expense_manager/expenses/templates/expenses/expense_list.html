@@ -1,0 +1,88 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% load humanize %}
+{% block title %}Danh sách chi tiêu{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'expenses/expense_list.css' %}">
+{% endblock %}
+{% block content %}
+<div class="expense-list-container container mt-4">
+    <h2>📋 Danh sách chi tiêu</h2>
+
+    <!-- Form lọc -->
+    <form method="GET" class="expense-filter-form row g-3 mb-4">
+        <div class="expense-filter-start-date col-md-3">
+            {{ form.start_date.label_tag }}
+            {{ form.start_date }}
+        </div>
+        <div class="expense-filter-end-date col-md-3">
+            {{ form.end_date.label_tag }}
+            {{ form.end_date }}
+        </div>
+        <div class="expense-filter-category col-md-3">
+            {{ form.category.label_tag }}
+            {{ form.category }}
+        </div>
+        <div class="expense-filter-actions col-md-3 align-self-end">
+            <button type="submit" class="expense-filter-submit btn btn-primary">Lọc</button>
+            <a href="{% url 'expense_list' %}" class="expense-filter-reset btn btn-secondary">Reset</a>
+            <a href="{% url 'form_add_expense' %}" class="expense-filter-add btn btn-success">➕ Thêm chi tiêu</a>
+        </div>
+    </form>
+
+    <!-- Bảng danh sách chi tiêu -->
+    <table class="expense-list-table table table-striped">
+        <thead>
+            <tr>
+                <th>Số tiền</th>
+                <th>Thể loại</th>
+                <th>Nội dung</th>
+                <th>Chi tiết</th>
+                <th>Xóa bỏ khoản chi tiêu</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for expense in page_obj %}
+            <tr>
+                <td>{{ expense.amount|floatformat:0|intcomma }} đ</td>
+                <td>{{ expense.get_category_display }}</td>
+                <td>{{ expense.description }}</td>
+                <td><a href="{% url 'expense_detail' expense.id %}" class="expense-detail-link btn btn-sm btn-info">Xem</a></td>
+                <td>
+                    <form method="POST" action="{% url 'expense_delete' expense.id %}" class="expense-delete-form" onsubmit="return confirm('Bạn có chắc chắn muốn xóa khoản chi tiêu này?')">
+                        {% csrf_token %}
+                        <button type="submit" class="expense-delete-link btn btn-sm btn-danger">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">Chưa có chi tiêu nào.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <nav aria-label="Page navigation">
+        <ul class="expense-pagination-list pagination">
+            {% if page_obj.has_previous %}
+                <li class="expense-pagination-item">
+                    <a class="expense-pagination-link" href="?page={{ page_obj.previous_page_number }}">Trước</a>
+                </li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="expense-pagination-item expense-pagination-item--active"><span class="expense-pagination-link">{{ num }}</span></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="expense-pagination-item"><a class="expense-pagination-link" href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+            {% if page_obj.has_next %}
+                <li class="expense-pagination-item">
+                    <a class="expense-pagination-link" href="?page={{ page_obj.next_page_number }}">Sau</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endblock %}

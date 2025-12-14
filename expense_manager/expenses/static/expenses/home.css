@@ -1,0 +1,253 @@
+/* =========================================
+   FILENAME: expenses/static/expenses/dashboard.css
+   STYLE: MINIMALIST + BOLD + SPACIOUS
+   ========================================= */
+
+:root {
+    /* --- CẤU HÌNH MÀU SẮC --- */
+    --bg-body: #f8f9fa;       
+    --bg-card: #ffffff;       
+    --text-primary: #111827;  /* Đen đậm hơn để tăng tương phản */
+    --text-secondary: #4b5563;/* Xám đậm hơn chút */
+    --accent-color: #1e293b;  /* Màu nhấn: Xanh đen đậm (Slate 800) */
+    --border-color: #e5e7eb;  
+    
+    /* --- CẤU HÌNH FONT & SIZE --- */
+    /* Font hiện đại, ưu tiên hiển thị số liệu đẹp */
+    --font-stack: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-weight-base: 500;  /* Tăng độ đậm cơ bản (Normal là 400) */
+    --font-weight-bold: 700;  
+    
+    /* --- CẤU HÌNH KHOẢNG CÁCH (Tăng thêm ~10px so với cũ) --- */
+    --radius: 10px;           
+    --spacing-container: 2.2rem; /* Tăng từ 1.5rem */
+    --spacing-section: 2.5rem;   /* Khoảng cách giữa các khối lớn */
+    --padding-card: 1.8rem;      /* Padding trong thẻ to hơn */
+}
+
+body {
+    background-color: var(--bg-body);
+    font-family: var(--font-stack);
+    font-weight: var(--font-weight-base); /* Áp dụng độ đậm 500 toàn trang */
+    color: var(--text-primary);
+    line-height: 1.6; /* Tăng chiều cao dòng cho thoáng */
+    -webkit-font-smoothing: antialiased; /* Làm mượt font trên Mac */
+}
+
+.dashboard-container {
+    padding: var(--spacing-container);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- 1. CUSTOM BUTTONS (NÚT BẤM) --- */
+/* Style chung cho nút */
+.btn {
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    letter-spacing: 0.3px;
+    font-size: 0.95rem;
+    border: 2px solid transparent; /* Chuẩn bị viền */
+    margin-left: 20px;
+}
+
+/* Nút chính (Solid) - Ví dụ: Danh sách chi tiêu */
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(30, 41, 59, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #0f172a; /* Đậm hơn khi hover */
+    border-color: #0f172a;
+    transform: translateY(-2px); /* Nổi lên nhẹ */
+    box-shadow: 0 6px 12px rgba(30, 41, 59, 0.3);
+}
+
+/* Nút phụ (Outline) - Ví dụ: Xem báo cáo */
+.btn-outline-primary {
+    background-color: transparent;
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- 2. HEADER & FILTER BAR --- */
+.filter-bar {
+    background: transparent;
+    padding: 0;
+    margin-bottom: var(--spacing-section); /* Tăng khoảng cách dưới header */
+    border: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.filter-bar .form-select {
+    border: 2px solid #e5e7eb; /* Viền dày hơn chút */
+    border-radius: 8px;
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: #fff;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.filter-bar .form-select:hover {
+    border-color: #d1d5db;
+}
+
+.filter-bar .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.1);
+}
+
+/* --- 3. STATS CARDS --- */
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    height: 100%;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-left: 5px solid var(--accent-color); /* Viền trái dày hơn */
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* Bóng đổ sâu hơn */
+}
+
+.stat-card .card-body {
+    padding: var(--padding-card); /* Tăng padding trong thẻ */
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* Khoảng cách giữa tiêu đề và số liệu */
+}
+
+.stat-card h6 {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.stat-card h3 {
+    color: var(--text-primary);
+    font-size: 2rem; /* Số to hơn */
+    font-weight: 800; /* Rất đậm */
+    margin: 0;
+    line-height: 1.2;
+}
+
+.stat-card .small {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6b7280 !important;
+    margin-top: auto; /* Đẩy xuống đáy nếu cần */
+}
+
+/* Màu viền trái thẻ */
+.bg-gradient-purple { border-left-color: #7c3aed; } 
+.bg-gradient-pink { border-left-color: #db2777; }   
+.bg-gradient-green { border-left-color: #059669; }  
+.bg-gradient-orange { border-left-color: #d97706; } 
+
+/* --- 4. CONTENT BOX (CHARTS & TABLES) --- */
+.content-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.content-header {
+    background-color: #fff;
+    padding: 1.25rem 1.75rem; /* Tăng padding header */
+    border-bottom: 2px solid #f3f4f6;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.content-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.content-box .card-body {
+    padding: 1.75rem; /* Tăng khoảng cách bao quanh biểu đồ/bảng */
+    flex: 1;
+}
+
+/* --- 5. TABLE & BADGES --- */
+.table-comparison {
+    margin: 0;
+}
+
+.table-comparison td {
+    padding: 1.2rem 1rem; /* Giãn dòng bảng rộng hơn */
+    border-bottom: 1px solid #f3f4f6;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.table-comparison .text-muted {
+    font-weight: 500;
+}
+
+.table-comparison .fw-bold {
+    font-weight: 700 !important;
+}
+
+.badge-diff {
+    padding: 0.4em 0.8em;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.badge-diff.positive {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-diff.negative {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+/* --- 6. CHART CONTAINER --- */
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* --- 7. UTILS & RESPONSIVE --- */
+.text-dark { color: var(--text-primary) !important; }
+
+@media (max-width: 992px) {
+    .dashboard-container { padding: 1.5rem; }
+    .stat-card h3 { font-size: 1.75rem; }
+}

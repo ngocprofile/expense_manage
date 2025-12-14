@@ -1,0 +1,99 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Chi tiết giao dịch{% endblock %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'expenses/expense_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="expense-detail-wrapper">
+    <div class="expense-card">
+        <div class="card-header">
+            <div class="header-content">
+                <h2 class="card-title">Chi tiết giao dịch</h2>
+                <span class="transaction-id">ID: #{{ expense.id }}</span>
+            </div>
+            <div class="date-badge">
+                <i class="fas fa-calendar-alt"></i>
+                {{ expense.created_at|date:"d/m/Y H:i" }}
+            </div>
+        </div>
+
+        <div class="amount-hero">
+            <span class="label">Tổng chi phí</span>
+            <div class="amount-value">
+                {{ expense.amount|floatformat:0|intcomma }} <span class="currency">đ</span>
+            </div>
+            <span class="category-badge">{{ expense.get_category_display }}</span>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item full-width">
+                <label>Nội dung</label>
+                <div class="info-content description-box">
+                    {{ expense.description|default:"(Không có mô tả)" }}
+                </div>
+            </div>
+
+            <div class="info-item">
+                <label>Người gửi</label>
+                <div class="info-content">{{ expense.sender|default:"-" }}</div>
+            </div>
+
+            <div class="info-item">
+                <label>Người nhận</label>
+                <div class="info-content">{{ expense.receiver|default:"-" }}</div>
+            </div>
+        </div>
+
+        {% if expense.images.exists %}
+            <div class="bill-gallery-section">
+                <label class="gallery-label"><i class="fas fa-paperclip"></i> Hóa đơn / Chứng từ</label>
+                <div class="gallery-grid">
+                    {% for img in expense.images.all %}
+                        <div class="gallery-item">
+                            <img src="{{ img.image.url }}" alt="Bill image" onclick="openModal(this)">
+                            <div class="overlay"><i class="fas fa-search-plus"></i></div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="card-actions">
+            <a href="{% url 'expense_list' %}" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Quay lại danh sách
+            </a>
+            </div>
+    </div>
+</div>
+
+<div id="expenseDetailModal" class="image-modal">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+    <div id="caption"></div>
+</div>
+
+<script>
+    function openModal(img) {
+        const modal = document.getElementById("expenseDetailModal");
+        const modalImg = document.getElementById("modalImg");
+        modal.style.display = "flex"; // Sử dụng flex để căn giữa ảnh
+        modalImg.src = img.src;
+    }
+
+    function closeModal() {
+        document.getElementById("expenseDetailModal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById("expenseDetailModal");
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,253 @@
+/* =========================================
+   1. CẤU HÌNH MÀU SẮC (AQUA THEME)
+   ========================================= */
+:root {
+    --primary: #06b6d4;         /* Màu chủ đạo */
+    --primary-hover: #0891b2;
+    --primary-light: #ecfeff;
+    --border-color: #cbd5e1;
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+    --bg-body: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-disabled: #f1f5f9;     /* Màu nền input khi bị khóa */
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* =========================================
+   2. CONTAINER & CARD
+   ========================================= */
+.profile-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.profile-container h2 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+    border-left: 5px solid var(--primary);
+}
+
+/* Form Layout: Sử dụng Flexbox để chia cột */
+#profileForm {
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.1); /* Bóng Aqua nhẹ */
+    border: 1px solid #e2e8f0;
+    padding: 2.5rem;
+    display: flex;
+    gap: 3rem; /* Khoảng cách giữa cột Avatar và cột Thông tin */
+    align-items: flex-start;
+}
+
+/* =========================================
+   3. AVATAR SECTION (CỘT TRÁI)
+   ========================================= */
+.box-avatar-profile {
+    flex: 0 0 250px; /* Cố định chiều rộng cột trái */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: 1rem;
+}
+
+/* Ảnh đại diện */
+.box-avatar-profile img {
+    width: 180px !important; /* Ghi đè style inline trong HTML */
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50% !important;
+    border: 4px solid var(--primary-light);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.box-avatar-profile img:hover {
+    transform: scale(1.05);
+}
+
+/* Label & Input file Avatar */
+.label-avatar {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Style cho input file (khó style nên làm gọn lại) */
+.box-avatar-profile input[type="file"] {
+    max-width: 100%;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.box-avatar-profile input[type="file"]::file-selector-button {
+    border: 1px solid var(--border-color);
+    padding: 0.4em 0.8em;
+    border-radius: 4px;
+    background-color: white;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.box-avatar-profile input[type="file"]::file-selector-button:hover {
+    background-color: var(--bg-disabled);
+}
+
+/* =========================================
+   4. INFO SECTION (CỘT PHẢI)
+   ========================================= */
+.box-profile-infor-button {
+    flex: 1; /* Chiếm hết phần còn lại */
+    width: 100%;
+}
+
+.box-profile-infor {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 cột dọc */
+    gap: 1.2rem;
+}
+
+/* Label của các trường */
+.box-profile-infor label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    margin-bottom: 0.2rem;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+/* Input Styles */
+.box-profile-infor input,
+.box-profile-infor select,
+.box-profile-infor textarea {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: white;
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    height: 48px; /* Chiều cao cố định cho đẹp */
+}
+
+/* Trạng thái FOCUS (khi đang nhập) */
+.box-profile-infor input:focus,
+.box-profile-infor select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
+}
+
+/* Trạng thái DISABLED (khi xem, chưa nhấn sửa) */
+.box-profile-infor input:disabled,
+.box-profile-infor select:disabled {
+    background-color: var(--bg-disabled); /* Nền xám nhẹ */
+    border-color: transparent; /* Bỏ viền để trông sạch hơn */
+    color: var(--text-gray);
+    cursor: not-allowed;
+    font-weight: 500;
+}
+
+/* =========================================
+   5. BUTTONS ACTION
+   ========================================= */
+.box-profile-button {
+    margin-top: 2rem !important;
+    display: flex;
+    justify-content: flex-end; /* Căn nút sang phải */
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Nút Chỉnh sửa (Ghost Style) */
+#editBtn {
+    background-color: white;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#editBtn:hover {
+    background-color: var(--primary-light);
+}
+
+/* Nút Lưu (Primary Style) */
+#saveBtn {
+    background-color: var(--primary);
+    border: 2px solid var(--primary);
+    color: white;
+    padding: 0.6rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(6, 182, 212, 0.3);
+}
+
+#saveBtn:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Tiện ích ẩn hiện */
+.d-none {
+    display: none !important;
+}
+
+.text-danger {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+/* =========================================
+   6. RESPONSIVE (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    #profileForm {
+        flex-direction: column; /* Chuyển thành cột dọc */
+        padding: 1.5rem;
+        gap: 2rem;
+    }
+
+    .box-avatar-profile {
+        flex: auto;
+        width: 100%;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 2rem;
+    }
+
+    .box-avatar-profile img {
+        width: 140px !important;
+        height: 140px;
+    }
+
+    .box-profile-button {
+        justify-content: center; /* Nút canh giữa trên mobile */
+    }
+    
+    .box-profile-button button {
+        width: 100%; /* Nút full chiều rộng */
+    }
+}

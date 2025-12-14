@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập hệ thống</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================= BIẾN MÀU SẮC (AQUA THEME) ================= */
+        :root {
+            --primary: #06b6d4;         /* Xanh Aqua chủ đạo */
+            --primary-dark: #0891b2;    /* Xanh đậm khi hover */
+            --primary-light: #ecfeff;   /* Nền nhạt */
+            --text-main: #0f172a;       /* Chữ chính (Đen than) */
+            --text-gray: #64748b;       /* Chữ phụ (Xám) */
+            --bg-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%); /* Gradient nền */
+            --glass-bg: rgba(255, 255, 255, 0.95); /* Nền thẻ Login (kính mờ) */
+            --danger: #ef4444;
+        }
+
+        /* ================= RESET & BODY ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* ================= LOGIN CARD ================= */
+        .container {
+            background: var(--glass-bg);
+            padding: 50px 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); /* Bóng đổ sâu */
+            backdrop-filter: blur(10px); /* Hiệu ứng mờ nền phía sau */
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        /* ================= MESSAGES (ERROR/SUCCESS) ================= */
+        .message {
+            background: #fee2e2;
+            color: var(--danger);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            border-left: 4px solid var(--danger);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: shake 0.4s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* ================= FORM STYLING ================= */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Khoảng cách giữa các input */
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        /* Label (Django label tag) */
+        .input-wrapper label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Input Fields */
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 45px 14px 18px; /* Padding phải lớn để chứa icon */
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.15); /* Glow Aqua */
+        }
+
+        /* Icons */
+        .input-wrapper i {
+            position: absolute;
+            right: 18px;
+            bottom: 16px; /* Căn chỉnh vị trí icon so với đáy input */
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-wrapper input:focus + i {
+            color: var(--primary); /* Icon sáng lên khi nhập */
+        }
+
+        /* ================= BUTTON ================= */
+        button {
+            margin-top: 10px;
+            padding: 16px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* ================= LINKS ================= */
+        .auth-links {
+            margin-top: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .auth-links a {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .auth-links a:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .auth-links a.register-link {
+            font-weight: 600;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 480px) {
+            .container { padding: 30px 20px; }
+            h2 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Chào mừng trở lại</h2>
+    <p class="subtitle">Vui lòng đăng nhập để tiếp tục</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                <i class="fas fa-exclamation-circle"></i>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="input-wrapper">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            <i class="fas fa-user"></i>
+        </div>
+
+        <div class="input-wrapper">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <button type="submit">Đăng nhập</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="{% url 'password_reset' %}">Quên mật khẩu?</a>
+        <a href="{% url 'register' %}" class="register-link">Chưa có tài khoản? <span style="color: var(--primary)">Đăng ký ngay</span></a>
+    </div>
+</div>
+
+</body>
+</html>
